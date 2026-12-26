@@ -68,7 +68,7 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
     check(`${scheme}: clear resets and returns to the top`, await page.evaluate(() => scrollY === 0 && document.querySelector('#top-now').textContent === 'Not chosen' && document.querySelector('#reply').textContent.startsWith('Tap a question')));
     await page.click('#ranks [aria-label="4 of clubs"]');
     check(`${scheme}: screen still works after clear`, (await page.textContent('#top-now')).includes('4'));
-    await page.uncheck('#speak-hand'); await page.click('[data-ask="options"]');
+    await page.click('#ranks [aria-label="5 of clubs"]'); await page.uncheck('#speak-hand'); await page.click('[data-ask="options"]');
     check(`${scheme}: says why it stays quiet`, (await page.textContent('#helper .sound-note')).includes('Not read aloud'));
     if (shots) await page.screenshot({ path: `${shots}/coach-${scheme}.png`, fullPage: true });
     check(`${scheme}: helper fits the screen`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
