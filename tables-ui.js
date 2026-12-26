@@ -70,7 +70,7 @@
     const b = make('button', '', 'card');
     b.type = 'button';
     const text = make('span');
-    text.append(make('strong', pack.name), make('small', [pack.family, pack.players && pack.players + (pack.players === '1' ? ' player' : ' players')].filter(Boolean).join(' \u00b7 ')));
+    text.append(make('strong', pack.name), make('small', [pack.family, pack.players && (pack.players.endsWith(' in pairs') ? pack.players.replace(' in pairs', ' players in pairs') : pack.players + (pack.players === '1' ? ' player' : ' players'))].filter(Boolean).join(' \u00b7 ')));
     b.append(text);
     b.onclick = () => open(pack, mine);
     return b;
