@@ -29,6 +29,7 @@ failed += require('./tables.js')(check);
   check('prices: reads YGOPRODeck', P.SOURCES.yugioh.read({ data: [{ name: 'A', card_prices: [{ tcgplayer_price: '0.10', cardmarket_price: '0.00' }] }] })[0].price === 'TCGplayer $0.10');
   check('prices: reads TCGdex card', P.pokemonCard({ localId: '1', set: { name: 'S' }, pricing: { tcgplayer: { unit: 'USD', normal: { marketPrice: 0.09 } }, cardmarket: null } }).price === 'normal $0.09');
   check('prices: empty answers give no cards', !P.SOURCES.magic.read({}).length && !P.SOURCES.pokemon.read({}).length);
+  check('prices: exact name comes first', P.SOURCES.magic.read({ data: [{ name: 'Sol Ringer' }, { name: 'Sol Ring' }] }, 'sol ring')[0].name === 'Sol Ring');
   check('packs.json is valid', require('../packs.json').every(p => require('../rules/packs.js').clean(p)));
 }
 process.exit(failed ? 1 : 0);

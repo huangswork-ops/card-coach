@@ -64,7 +64,7 @@
     if (!q) { status.textContent = 'Type a card name.'; return; }
     status.textContent = 'Searching\u2026';
     try {
-      const got = await load(source.url(q), source.read);
+      const got = await load(source.url(q), data => source.read(data, q));
       if (mine !== run) return;
       status.textContent = got.data.length ? (got.saved ? 'Saved copy from ' : 'From ') + source.label + ', ' + when(got.at) + '. Recent prices, not live.' : 'No card found.';
       out.replaceChildren(...got.data.map(c => row(c, source.label)));

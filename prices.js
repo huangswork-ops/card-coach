@@ -2,11 +2,16 @@
 (function (root) {
   const money = (sign, v) => v === null || v === undefined || v === '' || Number(v) <= 0 ? '' : sign + Number(v).toFixed(2);
   const line = parts => parts.filter(p => p[1]).map(p => p[0] + ' ' + p[1]).join(' \u00b7 ') || 'No price listed';
+  // Cards named exactly what was typed come first.
+  const exactFirst = (list, q = '') => {
+    const exact = c => c.name.toLowerCase() === q.toLowerCase();
+    return [...list.filter(exact), ...list.filter(c => !exact(c))];
+  };
   const SOURCES = {
     magic: {
       label: 'Scryfall',
-      url: q => 'https://api.scryfall.com/cards/search?unique=prints&q=' + encodeURIComponent(q),
-      read: data => (data.data || []).slice(0, 30).map(c => ({
+      url: q => 'https://api.scryfall.com/cards/search?unique=prints&q=' + encodeURIComponent(q + ' game:paper'),
+      read: (data, q) => exactFirst(data.data || [], q).slice(0, 30).map(c => ({
         name: c.name, detail: c.set_name + ' \u00b7 ' + c.collector_number,
         price: line([['USD', money('$', c.prices?.usd)], ['Foil', money('$', c.prices?.usd_foil)], ['EUR', money('\u20ac', c.prices?.eur)]])
       }))
@@ -14,7 +19,7 @@
     pokemon: {
       label: 'TCGdex',
       url: q => 'https://api.tcgdex.net/v2/en/cards?name=' + encodeURIComponent(q),
-      read: data => (Array.isArray(data) ? data : []).slice(0, 30).map(c => ({ name: c.name, detail: 'Card ' + c.id, id: c.id }))
+      read: (data, q) => exactFirst(Array.isArray(data) ? data : [], q).slice(0, 30).map(c => ({ name: c.name, detail: 'Card ' + c.id, id: c.id }))
     },
     yugioh: {
       label: 'YGOPRODeck',
