@@ -57,6 +57,7 @@
 
   <section id="helper" data-title="My move" data-parent="crazy8" hidden>
     <p class="note">Keep your screen private. It shows your hand.</p>
+    <a class="btn wide link" href="#camera">Scan cards with camera</a>
     <dl class="table">
       <dt>Top card</dt><dd class="faces" id="top-now"></dd>
       <dt>My hand</dt><dd class="faces" id="hand-now"></dd>
@@ -72,6 +73,26 @@
     <h2>Your move</h2>
     <div class="panel" id="advice" aria-live="polite"></div>
     <button class="btn quiet wide" type="button" id="clear">Clear and start over</button>
+  </section>
+
+  <section id="camera" data-title="Scan cards" data-parent="helper" hidden>
+    <p class="lead" id="cam-status" role="status">Video stays on your phone. No photos are saved.</p>
+    <button class="btn wide" type="button" id="cam-start">Turn on camera</button>
+    <div id="viewfinder" hidden><video id="video" playsinline muted></video><div id="guide"></div></div>
+    <button class="btn wide" type="button" id="read" hidden>Read card</button>
+    <div class="panel" id="result" hidden>
+      <div class="confirm">
+        <canvas id="seen" width="120" height="240" role="img" aria-label="The corner the camera saw"></canvas>
+        <div>
+          <label for="pick-rank">Rank</label><select id="pick-rank"></select>
+          <label for="pick-suit">Suit</label><select id="pick-suit"></select>
+        </div>
+      </div>
+      <p class="note">Fix it if wrong. The app remembers your deck.</p>
+      <div class="pair"><button class="btn" type="button" id="as-hand">Add to hand</button><button class="btn quiet" type="button" id="as-top">Top card</button></div>
+    </div>
+    <a class="btn wide quiet link" href="#helper">See my move</a>
+    <button class="text-btn center" type="button" id="forget">Forget my deck</button>
   </section>
 
   <section id="tcg" data-title="Trading Card Games" hidden>
@@ -97,6 +118,8 @@
 <script src="version.js" defer></script>
 <script src="rules/crazy8.js" defer></script>
 <script src="crazy8-ui.js" defer></script>
+<script src="vision.js" defer></script>
+<script src="camera-ui.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

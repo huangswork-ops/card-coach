@@ -99,6 +99,11 @@
   }
 
   get('clear').onclick = () => { mode = 'top'; top = asked = null; hand = []; drawHelper(); };
+  // Used by the camera screen.
+  window.Helper = {
+    setTop(card) { top = card; asked = null; hand = hand.filter(c => c !== card); mode = 'hand'; drawHelper(); },
+    addHand(card) { if (card !== top && !hand.includes(card)) hand = [...hand, card]; drawHelper(); }
+  };
   drawLesson();
   drawHelper();
 })();

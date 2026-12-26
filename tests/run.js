@@ -11,7 +11,7 @@ check('every offline file exists', files.every(f => f === './' || fs.existsSync(
 const html = read('index.html');
 const refs = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m => m[1]);
 check('every file the page loads is saved offline', refs.every(r => files.includes(r)));
-for (const f of ['app.js', 'sw.js', 'version.js', 'rules/crazy8.js', 'crazy8-ui.js']) {
+for (const f of ['app.js', 'sw.js', 'version.js', 'rules/crazy8.js', 'crazy8-ui.js', 'vision.js', 'camera-ui.js']) {
   let ok = true; try { new vm.Script(read(f)); } catch { ok = false; }
   check(f + ' has no syntax errors', ok);
 }
