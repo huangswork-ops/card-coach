@@ -41,6 +41,7 @@
     show(last);
   }
 
+  window.speakText = speak;
   document.querySelectorAll('[data-ask]').forEach(b => { b.onclick = () => ask(b.dataset.ask); });
   const box = get('question');
   const send = () => { if (box.value.trim()) { ask(window.Coach.intent(box.value)); box.value = ''; } };

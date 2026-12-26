@@ -71,6 +71,25 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
     await page.click('#ranks [aria-label="5 of clubs"]'); await page.uncheck('#speak-hand'); await page.click('[data-ask="options"]');
     check(`${scheme}: says why it stays quiet`, (await page.textContent('#helper .sound-note')).includes('Not read aloud'));
     if (shots) await page.screenshot({ path: `${shots}/coach-${scheme}.png`, fullPage: true });
+    await page.goto(url + '#blackjack');
+    for (const n of ['10 of spades', '6 of spades']) await page.click(`#bj-table [aria-label="${n}"]`);
+    await page.click('#bj-table [aria-label="9 of spades"]');
+    check(`${scheme}: blackjack gives advice`, (await page.textContent('#bj-table .reply')).startsWith('Hit'));
+    await page.goto(url + '#holdem');
+    for (const n of ['A of spades', 'K of spades', 'Q of spades', 'J of spades', '10 of spades']) await page.click(`#he-table [aria-label="${n}"]`);
+    check(`${scheme}: holdem names the hand`, (await page.textContent('#he-table .reply')).includes('Straight flush'));
+    await page.goto(url + '#teach');
+    for (const f of ['name', 'goal', 'setup', 'turn', 'win']) await page.fill('#t-' + f, 'Test ' + f);
+    await page.click('#teach-form button[type=submit]');
+    check(`${scheme}: taught game opens`, (await page.textContent('#game-name')) === 'Test name');
+    await page.goto(url + '#library'); await page.reload();
+    check(`${scheme}: taught game is saved`, (await page.textContent('#my-games')).includes('Test name'));
+    for (const id of ['games', 'blackjack', 'holdem', 'library', 'game', 'teach']) {
+      await page.goto(url + '#' + id);
+      check(`${scheme}: ${id} fits`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (shots) await page.screenshot({ path: `${shots}/${id}-${scheme}.png`, fullPage: true });
+    }
+    await page.goto(url + '#helper');
     check(`${scheme}: helper fits the screen`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.goto(url);
     await context.setOffline(true);

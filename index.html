@@ -32,8 +32,10 @@
   <section id="games" data-title="Card Games" hidden>
     <p class="lead">Pick a game to learn.</p>
     <a class="card" href="#crazy8"><span class="mark" aria-hidden="true">8</span><span><strong>Crazy Eights</strong><small>2 or more players. Easy to learn</small></span></a>
-    <h2>Coming later</h2>
-    <ul class="list"><li>Blackjack and Texas Hold'em</li><li>Shedding games</li><li>Trick-taking games</li><li>Rummy games</li></ul>
+    <a class="card" href="#blackjack"><span class="mark" aria-hidden="true">&spades;</span><span><strong>Blackjack</strong><small>Hit, stand, double or split</small></span></a>
+    <a class="card" href="#holdem"><span class="mark" aria-hidden="true">&hearts;</span><span><strong>Texas Hold&rsquo;em</strong><small>Name your hand and draws</small></span></a>
+    <a class="card" href="#library"><span class="mark" aria-hidden="true">&diams;</span><span><strong>More games</strong><small>Rummy, Hearts, Go Fish and others</small></span></a>
+    <a class="card" href="#teach"><span class="mark" aria-hidden="true">+</span><span><strong>Teach a game</strong><small>Save your own rules</small></span></a>
   </section>
 
   <section id="crazy8" data-title="Crazy Eights" data-parent="games" hidden>
@@ -112,6 +114,52 @@
     <button class="text-btn center" type="button" id="forget">Forget my deck</button>
   </section>
 
+  <section id="blackjack" data-title="Blackjack" data-parent="games" hidden>
+    <p class="note">For learning. Get as close to 21 as you can without going over, and beat the dealer. Following this does not make betting safe.</p>
+    <div id="bj-table"></div>
+  </section>
+
+  <section id="holdem" data-title="Hold&rsquo;em" data-parent="games" hidden>
+    <p class="note">For learning. Make the best five cards from your two and the five shared ones. Keep your screen private.</p>
+    <div id="he-table"></div>
+  </section>
+
+  <section id="library" data-title="More games" data-parent="games" hidden>
+    <h2>My games</h2><div id="my-games"></div>
+    <h2>Built in</h2><div id="built-in"></div>
+    <h2>Find rules online</h2>
+    <p class="note">Opens your browser. Check what you find, then save it with Teach a game.</p>
+    <label for="search">Game name</label><input id="search" autocomplete="off">
+    <div class="pair"><a class="btn link" id="find-wiki" target="_blank" rel="noopener noreferrer">Wikipedia</a><a class="btn link quiet" id="find-web" target="_blank" rel="noopener noreferrer">Web search</a></div>
+  </section>
+
+  <section id="game" data-title="Rules" data-parent="library" hidden>
+    <h3 id="game-name"></h3>
+    <div id="game-rules"></div>
+    <button class="btn wide" type="button" id="game-say">Read aloud</button>
+    <p class="note sound-note" role="status"></p>
+    <button class="btn quiet wide" type="button" id="game-share">Show code to share</button>
+    <textarea id="game-code" rows="5" readonly hidden aria-label="Rule pack code"></textarea>
+    <button class="text-btn center" type="button" id="game-delete" hidden>Delete this game</button>
+  </section>
+
+  <section id="teach" data-title="Teach a game" data-parent="games" hidden>
+    <form id="teach-form">
+      <label for="t-name">Game name</label><input id="t-name" name="name" maxlength="60" required>
+      <label for="t-players">How many players</label><input id="t-players" name="players" maxlength="60">
+      <label for="t-goal">Goal</label><textarea id="t-goal" name="goal" rows="3" maxlength="600" required></textarea>
+      <label for="t-setup">Set up</label><textarea id="t-setup" name="setup" rows="3" maxlength="600" required></textarea>
+      <label for="t-turn">On your turn</label><textarea id="t-turn" name="turn" rows="3" maxlength="600" required></textarea>
+      <label for="t-win">How to win</label><textarea id="t-win" name="win" rows="3" maxlength="600" required></textarea>
+      <button class="btn wide" type="submit">Save game</button>
+      <p class="note" id="teach-note" role="status"></p>
+    </form>
+    <h2>Got a code from a friend?</h2>
+    <label for="import-code">Paste it here</label><textarea id="import-code" rows="4"></textarea>
+    <button class="btn quiet wide" type="button" id="import">Add game</button>
+    <p class="note" id="import-note" role="status"></p>
+  </section>
+
   <section id="tcg" data-title="Trading Card Games" hidden>
     <p class="lead">Guided play is coming, one game at a time.</p>
     <h2>Largest</h2><ul class="list"><li>Pok&eacute;mon</li><li>Magic: The Gathering</li><li>Yu-Gi-Oh!</li><li>One Piece</li></ul>
@@ -139,6 +187,10 @@
 <script src="camera-ui.js" defer></script>
 <script src="coach.js" defer></script>
 <script src="coach-ui.js" defer></script>
+<script src="rules/blackjack.js" defer></script>
+<script src="rules/holdem.js" defer></script>
+<script src="rules/packs.js" defer></script>
+<script src="tables-ui.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

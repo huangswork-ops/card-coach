@@ -38,6 +38,9 @@ const CHECKS = [
   ['Coach answers', () => Coach.answer(Coach.intent('how do eights work'), {}).text.startsWith('An 8')],
   ['Spoken answers', () => 'speechSynthesis' in window ? 'Available' : 'Not available'],
   ['Voice questions', () => 'Use keyboard mic'],
+  ['Blackjack advice', () => Blackjack.advise(['10S', '6H'], '10D').move === 'Hit'],
+  ['Hold\u2019em hands', () => Holdem.advise(['AS', 'KS'], ['QS', 'JS', '10S']).best === 'Straight flush'],
+  ['Game library', () => Packs.BUILT_IN.every(p => Packs.clean(p))],
   ['Price sources (Phase 7)', () => 'Not tested yet'],
   ['Network', () => navigator.onLine ? 'Online' : 'Offline']
 ];
