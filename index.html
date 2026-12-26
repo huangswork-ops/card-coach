@@ -30,11 +30,48 @@
   </section>
 
   <section id="games" data-title="Card Games" hidden>
-    <p class="lead">Lessons are coming. Crazy Eights is first.</p>
-    <h2>Casino and poker</h2><ul class="list"><li>Blackjack</li><li>Baccarat</li><li>Texas Hold'em</li></ul>
-    <h2>Shedding</h2><ul class="list"><li>Crazy Eights</li><li>Big Two</li><li>President</li></ul>
-    <h2>Trick-taking</h2><ul class="list"><li>Hearts</li><li>Spades</li><li>Bridge</li></ul>
-    <h2>Rummy</h2><ul class="list"><li>Rummy</li><li>Gin Rummy</li><li>Canasta</li></ul>
+    <p class="lead">Pick a game to learn.</p>
+    <a class="card" href="#crazy8"><span class="mark" aria-hidden="true">8</span><span><strong>Crazy Eights</strong><small>2 or more players. Easy to learn</small></span></a>
+    <h2>Coming later</h2>
+    <ul class="list"><li>Blackjack and Texas Hold'em</li><li>Shedding games</li><li>Trick-taking games</li><li>Rummy games</li></ul>
+  </section>
+
+  <section id="crazy8" data-title="Crazy Eights" data-parent="games" hidden>
+    <p class="lead">Learn the rules, or get help during a real game.</p>
+    <a class="card" href="#lesson"><span class="mark" aria-hidden="true">1</span><span><strong>Learn the rules</strong><small>Seven short steps</small></span></a>
+    <a class="card" href="#helper"><span class="mark" aria-hidden="true">?</span><span><strong>What can I play?</strong><small>Enter your cards and see your moves</small></span></a>
+  </section>
+
+  <section id="lesson" data-title="Learn the rules" data-parent="crazy8" hidden>
+    <p class="note" id="lesson-count"></p>
+    <div class="panel" aria-live="polite">
+      <h3 id="lesson-title"></h3>
+      <p id="lesson-text"></p>
+      <div class="faces" id="lesson-cards"></div>
+    </div>
+    <div class="pair">
+      <button class="btn quiet" type="button" id="lesson-back">Previous</button>
+      <button class="btn" type="button" id="lesson-next">Next</button>
+    </div>
+  </section>
+
+  <section id="helper" data-title="My move" data-parent="crazy8" hidden>
+    <p class="note">Keep your screen private. It shows your hand.</p>
+    <dl class="table">
+      <dt>Top card</dt><dd class="faces" id="top-now"></dd>
+      <dt>My hand</dt><dd class="faces" id="hand-now"></dd>
+    </dl>
+    <h2>Choosing</h2>
+    <div class="seg two" id="mode" role="group" aria-label="What you are choosing"></div>
+    <div class="seg" id="suits" role="group" aria-label="Suit"></div>
+    <div class="ranks" id="ranks" role="group" aria-label="Rank"></div>
+    <div id="asked-box" hidden>
+      <h2>Suit asked for</h2>
+      <div class="seg" id="asked" role="group" aria-label="Suit asked for"></div>
+    </div>
+    <h2>Your move</h2>
+    <div class="panel" id="advice" aria-live="polite"></div>
+    <button class="btn quiet wide" type="button" id="clear">Clear and start over</button>
   </section>
 
   <section id="tcg" data-title="Trading Card Games" hidden>
@@ -58,6 +95,8 @@
   </section>
 </main>
 <script src="version.js" defer></script>
+<script src="rules/crazy8.js" defer></script>
+<script src="crazy8-ui.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

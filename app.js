@@ -8,6 +8,8 @@ function show() {
   screens.forEach(s => { s.hidden = s !== screen; });
   $('title').textContent = screen.dataset.title;
   $('back').hidden = screen.id === 'home';
+  $('back').href = '#' + (screen.dataset.parent || 'home');
+  $('back').setAttribute('aria-label', 'Back');
   $('diag-link').hidden = screen.id === 'diagnostics';
   window.scrollTo(0, 0);
   if (screen.id === 'diagnostics') runChecks();
@@ -30,6 +32,7 @@ const CHECKS = [
   }],
   ['Offline support running', async () => Boolean((await navigator.serviceWorker.getRegistration())?.active)],
   ['All app files saved offline', offlineFiles],
+  ['Crazy Eights rules', () => Crazy8.advise(['8S', '2H', '3C'], '9H').moves.length === 2],
   ['Camera (used in Phase 3)', () => navigator.mediaDevices?.getUserMedia ? 'Available' : 'Not available'],
   ['Microphone (used in Phase 4)', () => navigator.mediaDevices?.getUserMedia ? 'Available' : 'Not available'],
   ['Voice (used in Phase 4)', () => 'speechSynthesis' in window ? 'Available' : 'Not available'],

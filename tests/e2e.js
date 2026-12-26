@@ -37,6 +37,24 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
       await page.waitForSelector('#home:not([hidden])');
     }
     if (shots) await page.screenshot({ path: `${shots}/home-${scheme}.png` });
+    for (const id of ['games', 'crazy8', 'lesson']) { await page.click(`a.card[href="#${id}"]`); await page.waitForSelector(`#${id}:not([hidden])`); }
+    for (let i = 0; i < 6; i++) await page.click('#lesson-next');
+    check(`${scheme}: lesson reaches step 7`, await page.textContent('#lesson-count') === 'Step 7 of 7');
+    await page.click('#back');
+    await page.click('a.card[href="#helper"]');
+    const pick = async (suit, rank) => { await page.click(`#suits [aria-label="${suit}"]`); await page.click(`#ranks [aria-label="${rank} of ${suit}"]`); };
+    await pick('hearts', '9');
+    await pick('hearts', '2'); await pick('clubs', '9'); await pick('spades', '8'); await pick('clubs', '3');
+    check(`${scheme}: helper finds 3 moves`, (await page.textContent('#advice strong')) === 'You can play 3 cards');
+    check(`${scheme}: helper advises saving the 8`, (await page.textContent('#advice p')).includes('Save your 8'));
+    if (shots) await page.screenshot({ path: `${shots}/helper-${scheme}.png`, fullPage: true });
+    await page.click('#clear');
+    await pick('spades', '8');
+    await page.click('#asked [aria-label="Ask for diamonds"]');
+    await pick('clubs', '3');
+    check(`${scheme}: after an 8, no match means draw`, (await page.textContent('#advice strong')) === 'Draw a card');
+    check(`${scheme}: helper fits the screen`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.goto(url);
     await context.setOffline(true);
     await page.reload();
     check(`${scheme}: opens with no internet`, await page.isVisible('#home'));
