@@ -66,7 +66,7 @@ async function runChecks() {
 
 async function startOffline() {
   if (!('serviceWorker' in navigator)) return;
-  const reg = await navigator.serviceWorker.register('sw.js');
+  const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
   const offer = worker => {
     if (!worker || !navigator.serviceWorker.controller) return;
     $('update').hidden = false;

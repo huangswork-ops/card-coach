@@ -7,9 +7,13 @@ const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]).replace(/^\/card-coach\//, '');
   const file = path.join(root, path.normalize(p || 'index.html'));
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+  if (bump && p === 'version.js') {
+    res.writeHead(200, { 'content-type': 'text/javascript' });
+    return res.end(fs.readFileSync(file, 'utf8').replace(/APP_VERSION = '[^']+'/, "APP_VERSION = '9.9.9'"));
+  }
   res.writeHead(200, { 'content-type': types[path.extname(file)] || 'text/plain' }); fs.createReadStream(file).pipe(res);
 });
-let failed = 0;
+let failed = 0, bump = false;
 const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (!ok) failed++; };
 
 (async () => {
@@ -49,6 +53,13 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
   await fresh.goto(url + '#diagnostics');
   await fresh.waitForFunction(() => !document.getElementById('summary').textContent.startsWith('Running'), null, { timeout: 15000 });
   check('first visit: diagnostics pass', (await fresh.textContent('#summary')) === 'All required checks passed.');
+  bump = true;
+  await fresh.reload();
+  await fresh.waitForSelector('#update:not([hidden])', { timeout: 15000 }).catch(() => {});
+  check('new version is offered', await fresh.isVisible('#update'));
+  await fresh.click('#reload', { timeout: 3000 }).catch(() => {});
+  await fresh.waitForFunction(() => window.APP_VERSION === '9.9.9', null, { timeout: 15000 }).catch(() => {});
+  check('Update button installs it', await fresh.evaluate(() => APP_VERSION) === '9.9.9');
   await browser.close(); server.close();
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
