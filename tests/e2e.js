@@ -109,10 +109,13 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
     await page.goto(url + '#tcg');
     await page.click('#guided a:has-text("One Piece")');
     check(`${scheme}: trading card guide opens`, (await page.textContent('#guide-name')) === 'One Piece');
-    for (const name of ['Riftbound', 'Star Wars: Unlimited', 'Flesh and Blood']) {
-      await page.goto(url + '#tcg'); await page.click(`#guided a:has-text("${name}")`);
-      check(`${scheme}: ${name} guide opens`, (await page.textContent('#guide-name')) === name);
+    const names = await page.$$eval('#guided a strong', els => els.map(e => e.textContent));
+    const broken = [];
+    for (const name of names) {
+      await page.goto(url + '#tcg'); await page.click(`#guided a:has(strong:text-is("${name}"))`);
+      if (await page.textContent('#guide-name') !== name || !await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)) broken.push(name);
     }
+    check(`${scheme}: all ${names.length} guides open and fit ${broken.join(', ')}`, names.length === 23 && !broken.length);
     await page.goto(url + '#holdem'); await page.click('#he-chip-lose');
     check(`${scheme}: holdem chips count down`, (await page.textContent('#he-chip-count')).endsWith(' 90'));
     await page.click('#he-chip-win');

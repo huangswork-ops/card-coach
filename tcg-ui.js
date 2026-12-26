@@ -25,20 +25,24 @@
       make('h2', 'Easy to miss'), list(g.watch, 'ul', 'list'),
       make('h2', 'Winning'), make('p', g.win),
       make('p', 'Card text can change these rules. If unsure, check the official rules.', 'note'),
-      link('Official rules', g.official, 'btn wide link'));
+      link(g.find ? 'Find official rules' : 'Official rules', g.official, 'btn wide link'));
   }
 
-  get('guided').append(...Object.entries(GUIDES).map(([key, g]) => {
+  function entry([key, g]) {
     const a = make('a', '', 'card');
     a.href = '#starter';
-    const mark = make('span', g.name[0], 'mark');
+    const mark = make('span', g.name[0].toUpperCase(), 'mark');
     mark.setAttribute('aria-hidden', 'true');
     const text = make('span');
     text.append(make('strong', g.name), make('small', 'Setup and turns, step by step'));
     a.append(mark, text);
     a.onclick = () => { current = key; draw(); };
     return a;
-  }));
+  }
+  // Games without a group sit under the first heading, with Pok\u00e9mon.
+  const all = Object.entries(GUIDES);
+  const groups = [...new Set(all.map(([, g]) => g.group || ''))];
+  get('guided').append(...groups.flatMap(name => [...(name ? [make('h2', name)] : []), ...all.filter(([, g]) => (g.group || '') === name).map(entry)]));
   get('listed').append(...LISTED.flatMap(([group, names]) => {
     const ul = make('ul', '', 'list');
     ul.append(...names.map(n => {
