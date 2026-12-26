@@ -1,0 +1,86 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const screens = [...document.querySelectorAll('main > section')];
+
+function show() {
+  const wanted = location.hash.slice(1);
+  const screen = screens.find(s => s.id === wanted) || screens[0];
+  screens.forEach(s => { s.hidden = s !== screen; });
+  $('title').textContent = screen.dataset.title;
+  $('back').hidden = screen.id === 'home';
+  $('diag-link').hidden = screen.id === 'diagnostics';
+  window.scrollTo(0, 0);
+  if (screen.id === 'diagnostics') runChecks();
+}
+
+async function offlineFiles() {
+  const cache = await caches.open('card-coach-' + APP_VERSION);
+  const found = await Promise.all(APP_FILES.map(f => cache.match(f)));
+  return found.every(Boolean);
+}
+
+// Each check returns true (pass), false (fail) or a string (information only).
+const CHECKS = [
+  ['Secure connection', () => window.isSecureContext],
+  ['Saving on this device', () => {
+    localStorage.setItem('card-coach-test', '1');
+    const ok = localStorage.getItem('card-coach-test') === '1';
+    localStorage.removeItem('card-coach-test');
+    return ok;
+  }],
+  ['Offline support running', async () => Boolean((await navigator.serviceWorker.getRegistration())?.active)],
+  ['All app files saved offline', offlineFiles],
+  ['Camera (used in Phase 3)', () => navigator.mediaDevices?.getUserMedia ? 'Available' : 'Not available'],
+  ['Microphone (used in Phase 4)', () => navigator.mediaDevices?.getUserMedia ? 'Available' : 'Not available'],
+  ['Voice (used in Phase 4)', () => 'speechSynthesis' in window ? 'Available' : 'Not available'],
+  ['Price sources (Phase 7)', () => 'Not tested yet'],
+  ['Network', () => navigator.onLine ? 'Online' : 'Offline']
+];
+
+let run = 0;
+async function runChecks() {
+  const mine = ++run;
+  $('summary').textContent = 'Running checks\u2026';
+  const results = await Promise.all(CHECKS.map(async ([name, check]) => {
+    try { return [name, await check()]; } catch { return [name, false]; }
+  }));
+  if (mine !== run) return;
+  $('checks').replaceChildren(...results.map(([name, result]) => {
+    const li = document.createElement('li');
+    const label = document.createElement('span');
+    const state = document.createElement('span');
+    label.textContent = name;
+    state.textContent = result === true ? 'Pass' : result === false ? 'Fail' : result;
+    state.className = 'state ' + (result === true ? 'ok' : result === false ? 'fail' : 'later');
+    li.append(label, state);
+    return li;
+  }));
+  const failed = results.filter(r => r[1] === false).length;
+  $('summary').textContent = failed ? failed + ' check(s) failed. Connect to the internet, reopen the app and run again.' : 'All required checks passed.';
+  $('version').textContent = 'Card Coach version ' + APP_VERSION;
+}
+
+async function startOffline() {
+  if (!('serviceWorker' in navigator)) return;
+  const reg = await navigator.serviceWorker.register('sw.js');
+  const offer = worker => {
+    if (!worker || !navigator.serviceWorker.controller) return;
+    $('update').hidden = false;
+    $('reload').onclick = () => {
+      navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+      worker.postMessage('update');
+    };
+  };
+  offer(reg.waiting);
+  reg.addEventListener('updatefound', () => {
+    const next = reg.installing;
+    next.addEventListener('statechange', () => { if (next.state === 'installed') offer(next); });
+  });
+  await navigator.serviceWorker.ready;
+  if (location.hash === '#diagnostics') runChecks();
+}
+
+window.addEventListener('hashchange', () => { show(); $('title').focus(); });
+$('rerun').addEventListener('click', runChecks);
+show();
+startOffline().catch(() => {});

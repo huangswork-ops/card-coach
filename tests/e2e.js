@@ -1,0 +1,50 @@
+// Test run in a real browser at phone size: screens, diagnostics, offline.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const root = path.join(__dirname, '..');
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(req.url.split('?')[0]).replace(/^\/card-coach\//, '');
+  const file = path.join(root, path.normalize(p || 'index.html'));
+  if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': types[path.extname(file)] || 'text/plain' }); fs.createReadStream(file).pipe(res);
+});
+let failed = 0;
+const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (!ok) failed++; };
+
+(async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const url = `http://127.0.0.1:${server.address().port}/card-coach/`;
+  const browser = await chromium.launch();
+  const shots = process.env.SHOTS;
+  for (const scheme of ['light', 'dark']) {
+    const context = await browser.newContext({ viewport: { width: 360, height: 740 }, colorScheme: scheme });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+    await page.goto(url);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    for (const [id, title] of [['games', 'Card Games'], ['tcg', 'Trading Card Games'], ['prices', 'Card Prices']]) {
+      await page.click(`a.card[href="#${id}"]`);
+      await page.waitForSelector(`#${id}:not([hidden])`);
+      check(`${scheme}: ${title} opens`, await page.textContent('#title') === title);
+      await page.click('#back');
+      await page.waitForSelector('#home:not([hidden])');
+    }
+    if (shots) await page.screenshot({ path: `${shots}/home-${scheme}.png` });
+    await context.setOffline(true);
+    await page.reload();
+    check(`${scheme}: opens with no internet`, await page.isVisible('#home'));
+    await page.click('#diag-link');
+    await page.waitForFunction(() => document.getElementById('summary').textContent.startsWith('All'), null, { timeout: 5000 }).catch(() => {});
+    check(`${scheme}: diagnostics pass offline`, (await page.textContent('#summary')) === 'All required checks passed.');
+    if (shots) await page.screenshot({ path: `${shots}/diag-${scheme}.png`, fullPage: true });
+    check(`${scheme}: no sideways scrolling`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    check(`${scheme}: no errors`, errors.length === 0);
+    if (errors.length) console.log(errors);
+    await context.close();
+  }
+  await browser.close(); server.close();
+  process.exit(failed ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

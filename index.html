@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6fbf4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1511" media="(prefers-color-scheme: dark)">
+<title>Card Coach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="back" id="back" href="#home" aria-label="Back to home" hidden>&#8592;</a>
+  <h1 id="title" tabindex="-1">Card Coach</h1>
+  <a class="text-btn" id="diag-link" href="#diagnostics">Diagnostics</a>
+</header>
+<div class="banner" id="update" role="status" hidden>
+  <span>A new version is ready.</span><button id="reload" class="btn">Update</button>
+</div>
+<main>
+  <section id="home" data-title="Card Coach">
+    <p class="lead">What would you like to do?</p>
+    <a class="card" href="#games"><span class="mark" aria-hidden="true">&#9824;</span><span><strong>Card Games</strong><small>Learn and play traditional games</small></span></a>
+    <a class="card" href="#tcg"><span class="mark" aria-hidden="true">&#9670;</span><span><strong>Trading Card Games</strong><small>Learn TCGs, turn by turn</small></span></a>
+    <a class="card" href="#prices"><span class="mark" aria-hidden="true">$</span><span><strong>Card Prices</strong><small>Check TCG market values</small></span></a>
+  </section>
+
+  <section id="games" data-title="Card Games" hidden>
+    <p class="lead">Lessons are coming. Crazy Eights is first.</p>
+    <h2>Casino and poker</h2><ul class="list"><li>Blackjack</li><li>Baccarat</li><li>Texas Hold'em</li></ul>
+    <h2>Shedding</h2><ul class="list"><li>Crazy Eights</li><li>Big Two</li><li>President</li></ul>
+    <h2>Trick-taking</h2><ul class="list"><li>Hearts</li><li>Spades</li><li>Bridge</li></ul>
+    <h2>Rummy</h2><ul class="list"><li>Rummy</li><li>Gin Rummy</li><li>Canasta</li></ul>
+  </section>
+
+  <section id="tcg" data-title="Trading Card Games" hidden>
+    <p class="lead">Guided play is coming, one game at a time.</p>
+    <h2>Largest</h2><ul class="list"><li>Pok&eacute;mon</li><li>Magic: The Gathering</li><li>Yu-Gi-Oh!</li><li>One Piece</li></ul>
+    <h2>Other major</h2><ul class="list"><li>Disney Lorcana</li><li>Riftbound</li><li>Star Wars: Unlimited</li><li>Flesh and Blood</li></ul>
+  </section>
+
+  <section id="prices" data-title="Card Prices" hidden>
+    <p class="lead">Price search arrives in Phase 7.</p>
+    <h2>Planned sources</h2>
+    <ul class="list"><li>Magic: Scryfall</li><li>Pok&eacute;mon: TCGdex</li><li>Yu-Gi-Oh!: YGOPRODeck</li></ul>
+    <p class="note">No prices are fetched yet, so none are shown.</p>
+  </section>
+
+  <section id="diagnostics" data-title="Diagnostics" hidden>
+    <p class="lead" id="summary" role="status">Running checks&hellip;</p>
+    <ul class="list" id="checks"></ul>
+    <button class="btn wide" id="rerun">Run again</button>
+    <p class="note" id="version"></p>
+  </section>
+</main>
+<script src="version.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
