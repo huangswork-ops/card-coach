@@ -37,6 +37,8 @@
 
   // Move helper
   let mode = 'top', shown = 'S', top = null, asked = null, hand = [];
+  const past = [];
+  const remember = () => past.push({ mode, top, asked, hand: [...hand] });
 
   function choice(text, pressed, onTap, name, cls) {
     const b = make('button', text, cls);
@@ -48,6 +50,7 @@
   }
 
   function tapCard(card) {
+    remember();
     if (mode === 'top') {
       top = card; asked = null; hand = hand.filter(c => c !== card);
       if (C.rank(card) !== '8') mode = 'hand';
@@ -77,7 +80,7 @@
     const eight = Boolean(top) && C.rank(top) === '8';
     get('asked-box').hidden = !eight;
     get('asked').replaceChildren(...C.SUITS.map(s =>
-      choice(C.SYMBOLS[s], asked === s, () => { asked = s; mode = 'hand'; drawHelper(); }, 'Ask for ' + C.NAMES[s], red('A' + s).trim())));
+      choice(C.SYMBOLS[s], asked === s, () => { remember(); asked = s; mode = 'hand'; drawHelper(); }, 'Ask for ' + C.NAMES[s], red('A' + s).trim())));
     drawAdvice(eight);
     if (inside) [...get(inside).children].find(b => b.textContent === focused)?.focus();
   }
@@ -98,11 +101,17 @@
     out.replaceChildren(heading, make('p', result.tip), list);
   }
 
-  get('clear').onclick = () => { mode = 'top'; top = asked = null; hand = []; drawHelper(); };
+  get('clear').onclick = () => { remember(); mode = 'top'; top = asked = null; hand = []; drawHelper(); };
   // Used by the camera screen.
   window.Helper = {
-    setTop(card) { top = card; asked = null; hand = hand.filter(c => c !== card); mode = 'hand'; drawHelper(); },
-    addHand(card) { if (card !== top && !hand.includes(card)) hand = [...hand, card]; drawHelper(); }
+    state: () => ({ top, asked, hand: [...hand] }),
+    undo() {
+      const before = past.pop();
+      if (before) { ({ mode, top, asked, hand } = before); drawHelper(); }
+      return Boolean(before);
+    },
+    setTop(card) { remember(); top = card; asked = null; hand = hand.filter(c => c !== card); mode = 'hand'; drawHelper(); },
+    addHand(card) { remember(); if (card !== top && !hand.includes(card)) hand = [...hand, card]; drawHelper(); }
   };
   drawLesson();
   drawHelper();

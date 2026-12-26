@@ -49,6 +49,7 @@
       <p id="lesson-text"></p>
       <div class="faces" id="lesson-cards"></div>
     </div>
+    <button class="btn quiet wide" type="button" id="lesson-say">Read aloud</button>
     <div class="pair">
       <button class="btn quiet" type="button" id="lesson-back">Previous</button>
       <button class="btn" type="button" id="lesson-next">Next</button>
@@ -72,6 +73,20 @@
     </div>
     <h2>Your move</h2>
     <div class="panel" id="advice" aria-live="polite"></div>
+    <h2>Ask the coach</h2>
+    <div class="panel reply" id="reply" role="status">Tap a question, or type one below.</div>
+    <div class="pair">
+      <button class="btn big" type="button" data-ask="options">What can I play?</button>
+      <button class="btn big" type="button" data-ask="why">Why?</button>
+      <button class="btn big quiet" type="button" data-ask="rules">Rules</button>
+      <button class="btn big quiet" type="button" data-ask="repeat">Repeat</button>
+      <button class="btn big quiet" type="button" data-ask="undo">Undo</button>
+      <button class="btn big quiet" type="button" id="quiet">Stop talking</button>
+    </div>
+    <label class="check"><input type="checkbox" id="speak-hand"> Say my cards aloud (others will hear)</label>
+    <label for="question">Your question</label>
+    <div class="ask"><input id="question" type="text" autocomplete="off" enterkeyhint="send" placeholder="e.g. how do eights work"><button class="btn" type="button" id="send">Ask</button></div>
+    <p class="note">To talk instead, tap the mic on your keyboard.</p>
     <button class="btn quiet wide" type="button" id="clear">Clear and start over</button>
   </section>
 
@@ -120,6 +135,8 @@
 <script src="crazy8-ui.js" defer></script>
 <script src="vision.js" defer></script>
 <script src="camera-ui.js" defer></script>
+<script src="coach.js" defer></script>
+<script src="coach-ui.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

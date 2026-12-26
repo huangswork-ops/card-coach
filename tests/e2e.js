@@ -53,6 +53,18 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
     await page.click('#asked [aria-label="Ask for diamonds"]');
     await pick('clubs', '3');
     check(`${scheme}: after an 8, no match means draw`, (await page.textContent('#advice strong')) === 'Draw a card');
+    // Record what would be spoken instead of playing it.
+    await page.evaluate(() => { window.said = []; speechSynthesis.speak = u => window.said.push(u.text); });
+    await page.click('[data-ask="options"]');
+    check(`${scheme}: coach answers on screen`, (await page.textContent('#reply')).includes('draw'));
+    check(`${scheme}: hand advice is not spoken by default`, await page.evaluate(() => said.length === 0));
+    await page.fill('#question', 'how do eights work?'); await page.press('#question', 'Enter');
+    check(`${scheme}: rules are spoken`, await page.evaluate(() => said.length === 1 && said[0].startsWith('An 8')));
+    await page.check('#speak-hand'); await page.click('[data-ask="why"]');
+    check(`${scheme}: advice spoken once switched on`, await page.evaluate(() => said.length === 2));
+    await page.click('[data-ask="undo"]');
+    check(`${scheme}: undo removes the last card`, (await page.textContent('#hand-now')).includes('No cards'));
+    if (shots) await page.screenshot({ path: `${shots}/coach-${scheme}.png`, fullPage: true });
     check(`${scheme}: helper fits the screen`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.goto(url);
     await context.setOffline(true);

@@ -67,3 +67,11 @@ h3{margin:0 0 8px;font-size:1.25rem}
 label{display:block;font-size:.875rem;font-weight:600}
 select{width:100%;min-height:48px;margin-bottom:12px;padding:0 12px;border:1px solid var(--outline);border-radius:12px;background:var(--bg);color:var(--text);font:1rem system-ui,sans-serif}
 .center{display:flex;margin:auto;border:0;background:none;font-family:system-ui,sans-serif}
+
+/* Coach */
+.reply{min-height:80px;font-size:1.125rem}
+.pair .big{min-height:64px;padding:0 12px}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;margin:12px 0}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--primary)}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;min-height:48px;padding:0 12px;border:1px solid var(--outline);border-radius:12px;background:var(--bg);color:var(--text);font:1rem system-ui,sans-serif}

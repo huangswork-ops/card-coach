@@ -35,8 +35,9 @@ const CHECKS = [
   ['Crazy Eights rules', () => Crazy8.advise(['8S', '2H', '3C'], '9H').moves.length === 2],
   ['Card reader', () => window.cardReaderSelfTest()],
   ['Camera', () => navigator.mediaDevices?.getUserMedia ? 'Available' : 'Not available'],
-  ['Microphone (used in Phase 4)', () => navigator.mediaDevices?.getUserMedia ? 'Available' : 'Not available'],
-  ['Voice (used in Phase 4)', () => 'speechSynthesis' in window ? 'Available' : 'Not available'],
+  ['Coach answers', () => Coach.answer(Coach.intent('how do eights work'), {}).text.startsWith('An 8')],
+  ['Spoken answers', () => 'speechSynthesis' in window ? 'Available' : 'Not available'],
+  ['Voice questions', () => 'Use keyboard mic'],
   ['Price sources (Phase 7)', () => 'Not tested yet'],
   ['Network', () => navigator.onLine ? 'Online' : 'Offline']
 ];
