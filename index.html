@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://api.scryfall.com https://api.tcgdex.net https://db.ygoprodeck.com">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f6fbf4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1511" media="(prefers-color-scheme: dark)">
@@ -117,6 +117,11 @@
   <section id="blackjack" data-title="Blackjack" data-parent="games" hidden>
     <p class="note">For learning. Get as close to 21 as you can without going over, and beat the dealer. Following this does not make betting safe.</p>
     <div id="bj-table"></div>
+    <h2>Practice chips</h2>
+    <p class="lead" id="chip-count" role="status"></p>
+    <label for="chip-bet">Bet</label><select id="chip-bet"><option>5</option><option selected>10</option><option>25</option></select>
+    <div class="pair"><button class="btn" type="button" id="chip-win">Won</button><button class="btn quiet" type="button" id="chip-lose">Lost</button><button class="btn quiet" type="button" id="chip-natural">Blackjack 3:2</button><button class="btn quiet" type="button" id="chip-reset">Reset</button></div>
+    <p class="note">Pretend chips only. A tie changes nothing.</p>
   </section>
 
   <section id="holdem" data-title="Hold&rsquo;em" data-parent="games" hidden>
@@ -127,6 +132,8 @@
   <section id="library" data-title="More games" data-parent="games" hidden>
     <h2>My games</h2><div id="my-games"></div>
     <h2>Built in</h2><div id="built-in"></div>
+    <button class="btn quiet wide" type="button" id="get-packs">Get extra games</button>
+    <p class="note" id="packs-note" role="status"></p>
     <h2>Find rules online</h2>
     <p class="note">Opens your browser. Check what you find, then save it with Teach a game.</p>
     <label for="search">Game name</label><input id="search" autocomplete="off">
@@ -161,16 +168,41 @@
   </section>
 
   <section id="tcg" data-title="Trading Card Games" hidden>
-    <p class="lead">Guided play is coming, one game at a time.</p>
+    <a class="card" href="#pokemon"><span class="mark" aria-hidden="true">P</span><span><strong>Pok&eacute;mon: first game</strong><small>Setup and turns, step by step</small></span></a>
+    <p class="note">Guided play starts with Pok&eacute;mon. Others are listed for later.</p>
     <h2>Largest</h2><ul class="list"><li>Pok&eacute;mon</li><li>Magic: The Gathering</li><li>Yu-Gi-Oh!</li><li>One Piece</li></ul>
     <h2>Other major</h2><ul class="list"><li>Disney Lorcana</li><li>Riftbound</li><li>Star Wars: Unlimited</li><li>Flesh and Blood</li></ul>
   </section>
 
+  <section id="pokemon" data-title="Pok&eacute;mon" data-parent="tcg" hidden>
+    <h2>Set up</h2><ol class="steps"><li>Each player takes a ready-made 60-card starter deck. Shuffle and draw 7.</li><li>Put one Basic Pok&eacute;mon face down as your Active, and up to 5 on your Bench. No Basic? Show your hand, shuffle and redraw. Your opponent may draw 1 extra.</li><li>Set 6 cards aside as Prize cards. Flip a coin to decide who starts, then turn your Pok&eacute;mon face up.</li></ol>
+    <h2>Your turn</h2><ol class="steps"><li>Draw 1 card. If you cannot, you lose.</li><li>In any order: play Basic Pok&eacute;mon to the Bench, evolve, attach 1 Energy, play Items, 1 Supporter and 1 Stadium, use Abilities, retreat once.</li><li>Attack if you have the Energy it needs. Attacking ends your turn.</li></ol>
+    <h2>Easy to miss</h2>
+    <ul class="list"><li>Whoever goes first cannot attack or play a Supporter on that turn.</li><li>No evolving on your first turn, or a Pok&eacute;mon you just played.</li></ul>
+    <h2>Winning</h2>
+    <p>Take all your Prize cards, leave your opponent with no Pok&eacute;mon in play, or have them unable to draw.</p>
+    <p class="note">Rules change. If unsure, check the official rules.</p>
+    <a class="btn wide link" href="https://professorprogram.pokemon.com/news/11473085" target="_blank" rel="noopener noreferrer">Official rule updates</a>
+    <a class="btn wide quiet link" href="#prices">Look up a card</a>
+  </section>
+
+  <section id="about" data-title="Privacy and credits" data-parent="prices" hidden>
+    <p>No accounts, ads or tracking. Camera pictures stay on your phone and are not saved.</p>
+    <p>A price search sends the card name to Scryfall (Magic), TCGdex (Pok&eacute;mon) or YGOPRODeck (Yu-Gi-Oh!). Like any website, they can see your internet address.</p>
+    <p>Rule links open other websites. Your phone&rsquo;s voice and keyboard follow their own privacy settings.</p>
+    <p class="note">Unofficial app. Not endorsed by any game maker or price source.</p>
+  </section>
+
   <section id="prices" data-title="Card Prices" hidden>
-    <p class="lead">Price search arrives in Phase 7.</p>
-    <h2>Planned sources</h2>
-    <ul class="list"><li>Magic: Scryfall</li><li>Pok&eacute;mon: TCGdex</li><li>Yu-Gi-Oh!: YGOPRODeck</li></ul>
-    <p class="note">No prices are fetched yet, so none are shown.</p>
+    <form id="price-form">
+      <label for="price-game">Game</label>
+      <select id="price-game"><option value="pokemon">Pok&eacute;mon</option><option value="magic">Magic: The Gathering</option><option value="yugioh">Yu-Gi-Oh!</option></select>
+      <label for="price-name">Card name</label><input id="price-name" autocomplete="off" enterkeyhint="search">
+      <button class="btn wide" type="submit">Search</button>
+    </form>
+    <p class="note" id="price-status" role="status">Your search goes to the price source. Nothing else is sent.</p>
+    <ul class="list" id="price-results"></ul>
+    <a class="text-btn" href="#about">Privacy and credits</a>
   </section>
 
   <section id="diagnostics" data-title="Diagnostics" hidden>
@@ -191,6 +223,9 @@
 <script src="rules/holdem.js" defer></script>
 <script src="rules/packs.js" defer></script>
 <script src="tables-ui.js" defer></script>
+<script src="chips-ui.js" defer></script>
+<script src="prices.js" defer></script>
+<script src="prices-ui.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

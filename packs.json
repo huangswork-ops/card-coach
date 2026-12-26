@@ -1,0 +1,38 @@
+[
+ {
+  "name": "Cheat",
+  "family": "Shedding",
+  "players": "3 or more",
+  "goal": "Be first to get rid of your cards.",
+  "setup": "Deal all the cards.",
+  "turn": "In rank order, play cards face down and say what they are. You may lie. Anyone may call \"Cheat\". Whoever was wrong takes the pile.",
+  "win": "First with no cards, after any challenge, wins."
+ },
+ {
+  "name": "Whist",
+  "family": "Trick-taking",
+  "players": "4 in pairs",
+  "goal": "Win more than 6 tricks with your partner.",
+  "setup": "Deal 13 each. The last card dealt sets trumps.",
+  "turn": "Follow the suit led if you can. The highest trump wins, otherwise the highest card of the suit led.",
+  "win": "Score 1 for each trick over 6. Agree a target, often 5."
+ },
+ {
+  "name": "Memory",
+  "family": "Matching",
+  "players": "1 or more",
+  "goal": "Collect the most pairs.",
+  "setup": "Lay all cards face down in rows.",
+  "turn": "Turn two cards. Keep them if the ranks match and go again, otherwise turn them back.",
+  "win": "Most pairs when the table is empty."
+ },
+ {
+  "name": "President",
+  "family": "Shedding",
+  "players": "4 to 7",
+  "goal": "Be first out and become President.",
+  "setup": "Deal all the cards. 2 is high.",
+  "turn": "Play higher than the last play with the same number of cards, or pass. When all pass, the last player leads.",
+  "win": "Players rank by the order they go out. Before the next hand, the lowest gives their best cards to the President."
+ }
+]

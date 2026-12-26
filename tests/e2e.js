@@ -89,6 +89,23 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
       check(`${scheme}: ${id} fits`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       if (shots) await page.screenshot({ path: `${shots}/${id}-${scheme}.png`, fullPage: true });
     }
+    await page.goto(url + '#blackjack');
+    await page.click('#chip-lose');
+    check(`${scheme}: chips count down`, (await page.textContent('#chip-count')).endsWith(' 90'));
+    await page.click('#chip-reset');
+    await page.goto(url + '#library'); await page.click('#get-packs');
+    await page.waitForFunction(() => document.querySelector('#my-games').textContent.includes('Cheat'));
+    check(`${scheme}: extra games download`, true);
+    await context.route('https://api.scryfall.com/**', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ data: [{ name: 'Test Card', set_name: 'Test Set', collector_number: '7', prices: { usd: '1.25' } }] }) }));
+    await page.goto(url + '#prices');
+    await page.selectOption('#price-game', 'magic'); await page.fill('#price-name', 'test'); await page.press('#price-name', 'Enter');
+    await page.waitForSelector('#price-results li');
+    check(`${scheme}: price search shows the price and source`, (await page.textContent('#price-results')).includes('$1.25') && (await page.textContent('#price-status')).includes('Scryfall'));
+    for (const id of ['tcg', 'pokemon', 'prices', 'about', 'blackjack']) {
+      await page.goto(url + '#' + id);
+      check(`${scheme}: ${id} fits after update`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (shots) await page.screenshot({ path: `${shots}/${id}-${scheme}.png`, fullPage: true });
+    }
     await page.goto(url + '#helper');
     check(`${scheme}: helper fits the screen`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.goto(url);

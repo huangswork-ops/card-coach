@@ -41,7 +41,8 @@ const CHECKS = [
   ['Blackjack advice', () => Blackjack.advise(['10S', '6H'], '10D').move === 'Hit'],
   ['Hold\u2019em hands', () => Holdem.advise(['AS', 'KS'], ['QS', 'JS', '10S']).best === 'Straight flush'],
   ['Game library', () => Packs.BUILT_IN.every(p => Packs.clean(p))],
-  ['Price sources (Phase 7)', () => 'Not tested yet'],
+  ['Price reader', () => Prices.SOURCES.magic.read({ data: [{ name: 'x', prices: { usd: '1' } }] })[0].price === 'USD $1.00'],
+  ['Price sources', () => navigator.onLine ? 'Search to test' : 'Need internet'],
   ['Network', () => navigator.onLine ? 'Online' : 'Offline']
 ];
 

@@ -75,6 +75,7 @@
     b.onclick = () => open(pack, mine);
     return b;
   }
+  window.drawLibrary = () => drawLibrary();
   function drawLibrary() {
     const mine = saved();
     get('my-games').replaceChildren(...(mine.length ? mine.map(p => entry(p, true)) : [make('p', 'None yet. Use Teach a game.', 'note')]));
