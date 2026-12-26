@@ -109,6 +109,10 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
     await page.goto(url + '#tcg');
     await page.click('#guided a:has-text("One Piece")');
     check(`${scheme}: trading card guide opens`, (await page.textContent('#guide-name')) === 'One Piece');
+    for (const name of ['Riftbound', 'Star Wars: Unlimited', 'Flesh and Blood']) {
+      await page.goto(url + '#tcg'); await page.click(`#guided a:has-text("${name}")`);
+      check(`${scheme}: ${name} guide opens`, (await page.textContent('#guide-name')) === name);
+    }
     await page.goto(url + '#holdem'); await page.click('#he-chip-lose');
     check(`${scheme}: holdem chips count down`, (await page.textContent('#he-chip-count')).endsWith(' 90'));
     await page.click('#he-chip-win');
