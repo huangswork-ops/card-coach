@@ -41,6 +41,10 @@ let run = 0;
 async function runChecks() {
   const mine = ++run;
   $('summary').textContent = 'Running checks\u2026';
+  // On a first visit, give the files time to finish saving before judging.
+  if ('serviceWorker' in navigator) {
+    await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(r, 8000))]);
+  }
   const results = await Promise.all(CHECKS.map(async ([name, check]) => {
     try { return [name, await check()]; } catch { return [name, false]; }
   }));
@@ -76,8 +80,6 @@ async function startOffline() {
     const next = reg.installing;
     next.addEventListener('statechange', () => { if (next.state === 'installed') offer(next); });
   });
-  await navigator.serviceWorker.ready;
-  if (location.hash === '#diagnostics') runChecks();
 }
 
 window.addEventListener('hashchange', () => { show(); $('title').focus(); });

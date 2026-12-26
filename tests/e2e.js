@@ -45,6 +45,10 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
     if (errors.length) console.log(errors);
     await context.close();
   }
+  const fresh = await (await browser.newContext()).newPage();
+  await fresh.goto(url + '#diagnostics');
+  await fresh.waitForFunction(() => !document.getElementById('summary').textContent.startsWith('Running'), null, { timeout: 15000 });
+  check('first visit: diagnostics pass', (await fresh.textContent('#summary')) === 'All required checks passed.');
   await browser.close(); server.close();
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
