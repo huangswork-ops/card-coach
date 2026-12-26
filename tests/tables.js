@@ -15,5 +15,10 @@ module.exports = check => {
   check('holdem: spots a flush draw', H.advise(['AS', '7S'], ['2S', '9S', 'KD']).text.includes('flush'));
   check('packs: built in are complete', P.BUILT_IN.every(p => P.clean(p)));
   check('packs: rejects bad code', !P.parse('nonsense') && !P.parse('{"name":"x"}'));
+  require('../rules/more.js');
+  check('packs: all built-in games are complete', P.BUILT_IN.length === 22 && P.BUILT_IN.every(p => P.clean(p)));
+  check('packs: no game appears twice', new Set(P.BUILT_IN.map(p => p.name)).size === P.BUILT_IN.length);
+  const T = require('../rules/tcg.js');
+  check('tcg: every guide is complete', Object.values(T.GUIDES).every(g => g.name && g.setup.length && g.turn.length && g.watch.length && g.win && g.official.startsWith('https://')));
   return 0;
 };

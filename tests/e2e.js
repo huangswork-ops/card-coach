@@ -106,6 +106,17 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
       check(`${scheme}: ${id} fits after update`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       if (shots) await page.screenshot({ path: `${shots}/${id}-${scheme}.png`, fullPage: true });
     }
+    await page.goto(url + '#tcg');
+    await page.click('#guided a:has-text("One Piece")');
+    check(`${scheme}: trading card guide opens`, (await page.textContent('#guide-name')) === 'One Piece');
+    await page.goto(url + '#holdem'); await page.click('#he-chip-lose');
+    check(`${scheme}: holdem chips count down`, (await page.textContent('#he-chip-count')).endsWith(' 90'));
+    await page.click('#he-chip-win');
+    for (const id of ['tcg', 'starter', 'library', 'holdem']) {
+      await page.goto(url + '#' + id);
+      check(`${scheme}: ${id} fits with everything added`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (shots) await page.screenshot({ path: `${shots}/${id}-${scheme}.png`, fullPage: true });
+    }
     await page.goto(url + '#helper');
     check(`${scheme}: helper fits the screen`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.goto(url);

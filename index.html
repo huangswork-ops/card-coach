@@ -127,11 +127,16 @@
   <section id="holdem" data-title="Hold&rsquo;em" data-parent="games" hidden>
     <p class="note">For learning. Make the best five cards from your two and the five shared ones. Keep your screen private.</p>
     <div id="he-table"></div>
+    <h2>Practice chips</h2>
+    <p class="lead" id="he-chip-count" role="status"></p>
+    <label for="he-chip-bet">Your stake</label><select id="he-chip-bet"><option>5</option><option selected>10</option><option>25</option></select>
+    <div class="pair"><button class="btn" type="button" id="he-chip-win">Won</button><button class="btn quiet" type="button" id="he-chip-lose">Lost</button></div>
+    <p class="note">Pretend chips only, shared with Blackjack.</p>
   </section>
 
   <section id="library" data-title="More games" data-parent="games" hidden>
     <h2>My games</h2><div id="my-games"></div>
-    <h2>Built in</h2><div id="built-in"></div>
+    <div id="built-in"></div>
     <button class="btn quiet wide" type="button" id="get-packs">Get extra games</button>
     <p class="note" id="packs-note" role="status"></p>
     <h2>Find rules online</h2>
@@ -168,10 +173,16 @@
   </section>
 
   <section id="tcg" data-title="Trading Card Games" hidden>
+    <h2>Guided first game</h2>
     <a class="card" href="#pokemon"><span class="mark" aria-hidden="true">P</span><span><strong>Pok&eacute;mon: first game</strong><small>Setup and turns, step by step</small></span></a>
-    <p class="note">Guided play starts with Pok&eacute;mon. Others are listed for later.</p>
-    <h2>Largest</h2><ul class="list"><li>Pok&eacute;mon</li><li>Magic: The Gathering</li><li>Yu-Gi-Oh!</li><li>One Piece</li></ul>
-    <h2>Other major</h2><ul class="list"><li>Disney Lorcana</li><li>Riftbound</li><li>Star Wars: Unlimited</li><li>Flesh and Blood</li></ul>
+    <div id="guided"></div>
+    <div id="listed"></div>
+    <p class="note">List checked December 2026. Smaller and regional games may be missing.</p>
+  </section>
+
+  <section id="starter" data-title="First game" data-parent="tcg" hidden>
+    <h3 id="guide-name"></h3>
+    <div id="guide-body"></div>
   </section>
 
   <section id="pokemon" data-title="Pok&eacute;mon" data-parent="tcg" hidden>
@@ -222,7 +233,10 @@
 <script src="rules/blackjack.js" defer></script>
 <script src="rules/holdem.js" defer></script>
 <script src="rules/packs.js" defer></script>
+<script src="rules/more.js" defer></script>
 <script src="tables-ui.js" defer></script>
+<script src="rules/tcg.js" defer></script>
+<script src="tcg-ui.js" defer></script>
 <script src="chips-ui.js" defer></script>
 <script src="prices.js" defer></script>
 <script src="prices-ui.js" defer></script>

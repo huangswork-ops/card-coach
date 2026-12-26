@@ -82,6 +82,9 @@ button.card{width:100%;border:0;color:inherit;text-align:left;font:inherit;min-h
 .steps li{margin-bottom:8px}
 .result .text-btn{margin-left:-12px;border:0;background:none;font-family:system-ui,sans-serif}
 
+.find{display:inline-flex;align-items:center;min-height:48px;margin:-12px 0;color:var(--primary);font-weight:600;white-space:nowrap}
+#guided .card{min-height:72px}
+
 /* Coach */
 .reply{min-height:80px;font-size:1.125rem}
 .pair .big{min-height:64px;padding:0 12px}

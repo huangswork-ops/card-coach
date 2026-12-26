@@ -79,7 +79,8 @@
   function drawLibrary() {
     const mine = saved();
     get('my-games').replaceChildren(...(mine.length ? mine.map(p => entry(p, true)) : [make('p', 'None yet. Use Teach a game.', 'note')]));
-    get('built-in').replaceChildren(...window.Packs.BUILT_IN.map(p => entry(p, false)));
+    const families = [...new Set(window.Packs.BUILT_IN.map(p => p.family))];
+    get('built-in').replaceChildren(...families.flatMap(f => [make('h2', f), ...window.Packs.BUILT_IN.filter(p => p.family === f).map(p => entry(p, false))]));
   }
   function drawGame() {
     get('game-name').textContent = current.name;

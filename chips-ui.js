@@ -8,9 +8,11 @@
   function set(n) {
     chips = Math.max(0, n);
     try { localStorage.setItem(KEY, chips); } catch { /* not saved */ }
-    get('chip-count').textContent = 'Practice chips: ' + chips;
+    ['chip-count', 'he-chip-count'].forEach(id => { get(id).textContent = 'Practice chips: ' + chips; });
   }
-  const bet = () => Math.min(Number(get('chip-bet').value), chips);
+  const bet = (id = 'chip-bet') => Math.min(Number(get(id).value), chips);
+  get('he-chip-win').onclick = () => set(chips + bet('he-chip-bet'));
+  get('he-chip-lose').onclick = () => set(chips - bet('he-chip-bet'));
   get('chip-win').onclick = () => set(chips + bet());
   get('chip-lose').onclick = () => set(chips - bet());
   get('chip-natural').onclick = () => set(chips + Math.floor(bet() * 1.5));
