@@ -115,10 +115,15 @@
       setup: ['Each takes a deck and Mission cards.', 'The game lasts 4 rounds.'],
       turn: ['A new Mission is revealed.', 'Gain 5 chakra, plus 1 for each character you have out. Draw 2.', 'Take turns playing 1 card to a Mission, or pass.', 'The stronger side wins each Mission.'],
       watch: ['A card played face down costs only 1 chakra.', 'Characters stay for later rounds.'],
-      win: 'Have the most Mission points after 4 rounds.' }
+      win: 'Have the most Mission points after 4 rounds.' },
+    nijisanji: { group: 'Others', name: 'NIJISANJI 7 Colors (Japan)', official: 'https://www.takaratomy.co.jp/products/nijisanji-7colors/rule-qa/how-to-play/',
+      setup: ['Each takes a channel card, a 50-card deck and 7 colour cards.', 'Lay the colour cards face down in a line.', 'First player draws 5, second draws 7. You may redraw once.'],
+      turn: ['Draw up to 5 cards, or 1 if you already have 5. Turn your cards upright.', 'Play livers (up to 5), events and a stage card.', 'Attack, and make colour calls with your livers.', 'You may set 1 card face down for later, then end.'],
+      watch: ['Skip the drawing step on your first turn.', 'The first player cannot attack or call on turn one.', 'A successful call makes the other player move a colour card to their rainbow area. See the official rules for how calls are answered.'],
+      win: 'Get all 7 colours into the other player\u2019s rainbow area. If a deck runs out, fewer colours in your rainbow area wins.' }
   };
   const LISTED = [
-    ['New or coming', ['Holobeat (Japan)', 'NIJISANJI (Japan)', 'Naruto Card Game by Bandai (June 2027)']]
+    ['New or coming', ['Holobeat (Japan)', 'Naruto Card Game by Bandai (June 2027)']]
   ];
   const api = { GUIDES, LISTED };
   if (typeof module !== 'undefined') module.exports = api; else root.Tcg = api;

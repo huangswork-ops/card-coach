@@ -209,10 +209,13 @@
       <label for="price-game">Game</label>
       <select id="price-game"><option value="pokemon">Pok&eacute;mon</option><option value="magic">Magic: The Gathering</option><option value="yugioh">Yu-Gi-Oh!</option></select>
       <label for="price-name">Card name</label><input id="price-name" autocomplete="off" enterkeyhint="search">
-      <button class="btn wide" type="submit">Search</button>
+      <button class="btn wide" id="price-search" type="submit">Search</button>
     </form>
     <p class="note" id="price-status" role="status">Your search goes to the price source. Nothing else is sent.</p>
     <ul class="list" id="price-results"></ul>
+    <h2>Price pages</h2>
+    <ul class="list" id="price-links"></ul>
+    <p class="note">Opens another website with your game and card name. Prices there are usually in US dollars.</p>
     <a class="text-btn" href="#about">Privacy and credits</a>
   </section>
 

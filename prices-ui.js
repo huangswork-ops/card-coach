@@ -55,12 +55,48 @@
     return li;
   }
 
+  // Every game with a guide gets price pages. Only some have prices inside the app.
+  const select = get('price-game'), built = window.Prices.SOURCES;
+  const { GUIDES, LISTED } = window.Tcg;
+  const names = [...Object.values(GUIDES).map(g => g.name), ...LISTED.flatMap(([, list]) => list)];
+  const have = [...select.options].map(o => o.textContent);
+  select.append(...names.filter(n => !have.includes(n) && !n.startsWith('Pok')).map(n => {
+    const o = make('option', n);
+    o.value = n;
+    return o;
+  }));
+  const PAGES = [
+    ['TCGplayer', (game, card) => 'https://www.tcgplayer.com/search/all/product?q=' + encodeURIComponent(card || game)],
+    ['eBay sold prices', (game, card) => 'https://www.ebay.com/sch/i.html?LH_Sold=1&LH_Complete=1&_nkw=' + encodeURIComponent((game + ' card ' + card).trim())],
+    ['PriceCharting', (game, card) => 'https://www.pricecharting.com/search-products?type=prices&q=' + encodeURIComponent((game + ' ' + card).trim())]
+  ];
+  function links() {
+    const game = select.selectedOptions[0].textContent.replace(/ \(.*\)| by .*/g, ''), card = get('price-name').value.trim();
+    get('price-links').replaceChildren(...PAGES.map(([label, url]) => {
+      const li = make('li'), a = make('a', 'Open', 'find');
+      a.href = url(game, card); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', 'Open ' + label);
+      li.append(make('span', label), a);
+      return li;
+    }));
+    get('price-search').hidden = !built[select.value];
+  }
+  select.onchange = () => {
+    run++;
+    get('price-results').replaceChildren();
+    get('price-status').textContent = built[select.value] ? 'Your search goes to the price source. Nothing else is sent.' : 'No prices inside the app for this game. Use a price page below.';
+    links();
+  };
+  get('price-name').oninput = links;
+
   let run = 0;
+  links();
   get('price-form').onsubmit = async e => {
     e.preventDefault();
     const q = get('price-name').value.trim(), source = window.Prices.SOURCES[get('price-game').value];
     const out = get('price-results'), status = get('price-status'), mine = ++run;
     out.replaceChildren();
+    if (!source) return;
     if (!q) { status.textContent = 'Type a card name.'; return; }
     status.textContent = 'Searching\u2026';
     try {

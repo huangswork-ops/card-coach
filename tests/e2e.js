@@ -115,7 +115,14 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
       await page.goto(url + '#tcg'); await page.click(`#guided a:has(strong:text-is("${name}"))`);
       if (await page.textContent('#guide-name') !== name || !await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)) broken.push(name);
     }
-    check(`${scheme}: all ${names.length} guides open and fit ${broken.join(', ')}`, names.length === 23 && !broken.length);
+    check(`${scheme}: all ${names.length} guides open and fit ${broken.join(', ')}`, names.length === 24 && !broken.length);
+    await page.goto(url + '#prices');
+    await page.selectOption('#price-game', { label: 'Gundam' }); await page.fill('#price-name', 'Zaku II');
+    const hrefs = await page.$$eval('#price-links a', els => els.map(a => a.href));
+    check(`${scheme}: price pages follow the game and card`, hrefs.length === 3 && hrefs.every(h => h.includes('Zaku%20II')) && hrefs[2].includes('Gundam') && await page.isHidden('#price-search'));
+    check(`${scheme}: price pages fit`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/links-${scheme}.png`, fullPage: true });
+    await page.selectOption('#price-game', 'pokemon');
     await page.goto(url + '#holdem'); await page.click('#he-chip-lose');
     check(`${scheme}: holdem chips count down`, (await page.textContent('#he-chip-count')).endsWith(' 90'));
     await page.click('#he-chip-win');
