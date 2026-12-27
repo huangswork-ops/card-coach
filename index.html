@@ -90,6 +90,8 @@
     <label class="check"><input type="checkbox" id="speak-hand"> Say my cards aloud (others will hear)</label>
     <label for="question">Your question</label>
     <div class="ask"><input id="question" type="text" autocomplete="off" enterkeyhint="send" placeholder="e.g. how do eights work"><button class="btn" type="button" id="send">Ask</button></div>
+    <button class="btn wide" type="button" id="listen" hidden>Listen hands-free</button>
+    <p class="note" id="listen-note" role="status"></p>
     <p class="note">To talk instead, tap the mic on your keyboard.</p>
     <button class="btn quiet wide" type="button" id="clear">Clear and start over</button>
   </section>
@@ -200,7 +202,8 @@
   <section id="about" data-title="Privacy and credits" data-parent="prices" hidden>
     <p>No accounts, ads or tracking. Camera pictures stay on your phone and are not saved.</p>
     <p>A price search sends the card name to Scryfall (Magic), TCGdex (Pok&eacute;mon) or YGOPRODeck (Yu-Gi-Oh!). Like any website, they can see your internet address.</p>
-    <p>Rule links open other websites. Your phone&rsquo;s voice and keyboard follow their own privacy settings.</p>
+    <p>Hands-free listening, where offered, works on your device only. No audio is sent or saved.</p>
+    <p>Rule and price-page links open other websites. Your phone&rsquo;s voice and keyboard follow their own privacy settings.</p>
     <p class="note">Unofficial app. Not endorsed by any game maker or price source.</p>
   </section>
 
@@ -215,6 +218,7 @@
     <ul class="list" id="price-results"></ul>
     <h2>Price pages</h2>
     <ul class="list" id="price-links"></ul>
+    <p class="note">Long card name? Google Lens can read it from a photo. Copy it and paste it above.</p>
     <p class="note">Opens another website with your game and card name. Prices there are usually in US dollars.</p>
     <a class="text-btn" href="#about">Privacy and credits</a>
   </section>
@@ -233,6 +237,7 @@
 <script src="camera-ui.js" defer></script>
 <script src="coach.js" defer></script>
 <script src="coach-ui.js" defer></script>
+<script src="listen.js" defer></script>
 <script src="rules/blackjack.js" defer></script>
 <script src="rules/holdem.js" defer></script>
 <script src="rules/packs.js" defer></script>

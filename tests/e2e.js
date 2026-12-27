@@ -123,6 +123,19 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
     check(`${scheme}: price pages fit`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/links-${scheme}.png`, fullPage: true });
     await page.selectOption('#price-game', 'pokemon');
+    const ear = await context.newPage();
+    await ear.addInitScript(() => {
+      window.SpeechRecognition = class { static available() { return Promise.resolve('available'); } start() { window.ear = this; } abort() {} };
+      speechSynthesis.speak = () => {};
+    });
+    await ear.goto(url + '#helper'); await ear.click('#listen');
+    await ear.evaluate(() => window.ear.onresult({ results: [[{ transcript: 'how do eights work' }]] }));
+    check(`${scheme}: hands-free question is answered on the device`, (await ear.textContent('#reply')).includes('8') && await ear.evaluate(() => window.ear.processLocally === true));
+    await ear.evaluate(() => window.ear.onresult({ results: [[{ transcript: 'pass the snacks' }]] }));
+    check(`${scheme}: chatter is ignored`, (await ear.textContent('#reply')).includes('8'));
+    await ear.click('#listen');
+    check(`${scheme}: listening stops`, await ear.textContent('#listen') === 'Listen hands-free');
+    await ear.close();
     await page.goto(url + '#holdem'); await page.click('#he-chip-lose');
     check(`${scheme}: holdem chips count down`, (await page.textContent('#he-chip-count')).endsWith(' 90'));
     await page.click('#he-chip-win');
